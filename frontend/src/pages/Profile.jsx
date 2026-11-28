@@ -1,12 +1,24 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";    
 
 
 function Profile() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+const [gmailConnected, setGmailConnected] = useState(false);
+
+useEffect(() => {
+  if (searchParams.get("gmail") === "connected") {
+    setGmailConnected(true);
+    setSearchParams({}, { replace: true });
+  }
+}, [searchParams, setSearchParams]);
 
   const [isEditing, setIsEditing] = useState(false);
+  const [isConnectingGmail, setIsConnectingGmail] = useState(false);
+const [gmailError, setGmailError] = useState("");
 
   const [profile, setProfile] = useState({
     name: "",
@@ -75,6 +87,33 @@ function Profile() {
   }
 };
 
+const handleConnectGmail = async () => {
+  try {
+    setIsConnectingGmail(true);
+    setGmailError("");
+
+    const response = await api.get("/gmail/connect");
+
+    const authorizationUrl = response.data.authorizationUrl;
+
+    if (!authorizationUrl) {
+      throw new Error("Authorization URL not received.");
+    }
+
+    window.location.href = authorizationUrl;
+
+  } catch (error) {
+    console.error("Gmail connection error:", error);
+
+    setGmailError(
+      error.response?.data?.message ||
+      "Unable to connect Gmail. Please try again."
+    );
+
+    setIsConnectingGmail(false);
+  }
+};
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");
@@ -85,7 +124,7 @@ function Profile() {
 
       {/* Sidebar */}
       <aside className="sidebar">
-        <h2 className="sidebar-logo">ApplySync</h2>
+        <h2 className="sidebar-logo">CareerSlate</h2>
 
         <nav className="sidebar-nav">
           <button
@@ -198,6 +237,41 @@ function Profile() {
   Save Changes
 </button>
             )}
+
+          </div>
+                    <div className="gmail-integration-card">
+
+            <div className="gmail-integration-header">
+              <div>
+                <h3>Gmail Integration</h3>
+                <p>
+                  Connect your Gmail account to enable email integration
+                  with CareerSlate.
+                </p>
+              </div>
+
+              <span className="gmail-icon">✉</span>
+            </div>
+
+            <button
+              className="gmail-connect-btn"
+              onClick={handleConnectGmail}
+              disabled={isConnectingGmail}
+            >
+              {isConnectingGmail
+                ? "Connecting..."
+                : "Connect Gmail"}
+            </button>
+
+            {gmailConnected && (
+  <p className="gmail-success">
+    ✓ Gmail connected successfully!
+  </p>
+)}
+
+{gmailError && (
+  <p className="gmail-error">{gmailError}</p>
+)}
 
           </div>
         </div>

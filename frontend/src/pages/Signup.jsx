@@ -35,7 +35,7 @@ function Signup() {
   return (
     <div className="login-container">
       <h1>Create Your Account</h1>
-      <p>Start organizing your job applications with ApplySync.</p>
+      <p>Start organizing your job applications with CareerSlate.</p>
 
       <form onSubmit={handleSignup}>
         <input

@@ -3,6 +3,81 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
+const cleanSnippet = (snippet = "") => {
+  return snippet
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+};
+
+const classifyEmail = (email) => {
+  const text = `${email.subject || ""} ${email.snippet || ""}`.toLowerCase();
+
+  const categories = {
+    INTERVIEW: [
+      "interview invitation",
+      "interview scheduled",
+      "interview confirmed",
+      "schedule an interview",
+      "interview round",
+      "interview shortlisted",
+    ],
+
+    ASSESSMENT: [
+      "online assessment",
+      "coding assessment",
+      "coding test",
+      "technical assessment",
+      "aptitude test",
+      "hackathon",
+    ],
+
+    OFFER: [
+      "offer letter",
+      "job offer",
+      "employment offer",
+      "offer of employment",
+      "joining letter",
+    ],
+
+    REJECTION: [
+      "application rejected",
+      "not selected",
+      "regret to inform",
+      "rejected your application",
+    ],
+
+    APPLICATION: [
+      "application received",
+      "application submitted",
+      "thank you for applying",
+      "job application",
+      "application confirmation",
+      "internship opportunity",
+      "placement drive",
+      "campus hiring",
+      "recruitment drive",
+      "job opportunity",
+      "career opportunity",
+      "shortlisted for",
+      "hiring opportunity",
+    ],
+  };
+
+  for (const [category, keywords] of Object.entries(categories)) {
+    if (keywords.some((keyword) => text.includes(keyword))) {
+      return category;
+    }
+  }
+
+  return "OTHER";
+};
+
 function Dashboard() {
   const navigate = useNavigate();
 
@@ -18,6 +93,11 @@ function Dashboard() {
   const [upcomingInterviews, setUpcomingInterviews] = useState([]);
   const [recentApplications, setRecentApplications] = useState([]);
   const [error, setError] = useState("");
+  const [gmailEmails, setGmailEmails] = useState([]);
+const [gmailLoading, setGmailLoading] = useState(true);
+const [gmailError, setGmailError] = useState("");
+const [gmailSearch, setGmailSearch] = useState("");
+const [gmailCategory, setGmailCategory] = useState("ALL");
 
   useEffect(() => {
     const fetchDashboard = async () => {
@@ -59,6 +139,47 @@ setUpcomingInterviews(interviews);
     fetchDashboard();
   }, [navigate]);
 
+  const fetchGmailEmails = async () => {
+  try {
+    const response = await api.get("/gmail/emails");
+    setGmailEmails(response.data);
+  } catch (err) {
+    console.error("Gmail fetch error:", err);
+    setGmailError("Unable to load Gmail emails.");
+  } finally {
+    setGmailLoading(false);
+  }
+};
+
+fetchGmailEmails();
+
+  const filteredGmailEmails = gmailEmails.filter((email) => {
+  const search = gmailSearch.toLowerCase();
+
+  const matchesSearch =
+    email.subject?.toLowerCase().includes(search) ||
+    email.sender?.toLowerCase().includes(search) ||
+    email.snippet?.toLowerCase().includes(search);
+
+  const text = `${email.subject} ${email.snippet}`.toLowerCase();
+
+  const categoryKeywords = {
+    APPLICATION: ["application received", "job application", "application status"],
+    INTERVIEW: ["interview", "interview invitation"],
+    ASSESSMENT: ["assessment", "coding test", "online test"],
+    OFFER: ["job offer", "offer letter", "offer of employment"],
+    REJECTION: ["rejected", "rejection", "unfortunately"],
+  };
+
+  const matchesCategory =
+    gmailCategory === "ALL" ||
+    categoryKeywords[gmailCategory].some((keyword) =>
+      text.includes(keyword)
+    );
+
+  return matchesSearch && matchesCategory;
+});
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");
@@ -73,7 +194,7 @@ return (
 
     {/* Sidebar */}
     <aside className="sidebar">
-      <h2 className="sidebar-logo">ApplySync</h2>
+      <h2 className="sidebar-logo">CareerSlate</h2>
 
       <nav className="sidebar-nav">
         <button
@@ -127,7 +248,7 @@ return (
   </button>
       </header>
 
-      <h2 className="welcome-heading">Welcome to ApplySync!</h2>
+      <h2 className="welcome-heading">Welcome to CareerSlate!</h2>
       <p>Track all your job applications in one place.</p>
 
       {error && <p style={{ color: "red" }}>{error}</p>}
@@ -213,6 +334,7 @@ return (
     </span>
   </div>
 
+
   {upcomingInterviews.length === 0 ? (
     <p className="empty-interviews">
       No upcoming interviews scheduled yet.
@@ -294,6 +416,81 @@ return (
                 : "N/A"}
             </strong>
           </div>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
+
+{/* Recent Gmail Updates */}
+<div className="gmail-updates-section">
+  <div className="section-heading">
+    <div>
+      <h2>Recent Gmail Updates</h2>
+      <p>Stay updated with your latest emails.</p>
+    </div>
+
+    <span className="interview-count">
+      {gmailEmails.length} Emails
+    </span>
+  </div>
+
+  <input
+  type="text"
+  className="gmail-search"
+  placeholder="Search by sender or subject..."
+  value={gmailSearch}
+  onChange={(e) => setGmailSearch(e.target.value)}
+/>
+
+<div className="gmail-filter-buttons">
+  {[
+    { label: "All", value: "ALL" },
+    { label: "Application", value: "APPLICATION" },
+    { label: "Interview", value: "INTERVIEW" },
+    { label: "Assessment", value: "ASSESSMENT" },
+    { label: "Offer", value: "OFFER" },
+    { label: "Rejection", value: "REJECTION" },
+  ].map((category) => (
+    <button
+      key={category.value}
+      className={`gmail-filter-btn ${
+        gmailCategory === category.value ? "active" : ""
+      }`}
+      onClick={() => setGmailCategory(category.value)}
+    >
+      {category.label}
+    </button>
+  ))}
+</div>
+
+  {gmailLoading ? (
+    <p>Loading Gmail emails...</p>
+  ) : gmailError ? (
+    <p>{gmailError}</p>
+  ) : gmailEmails.length === 0 ? (
+  <p>No recent emails found.</p>
+) : filteredGmailEmails.length === 0 ? (
+  <p>No emails match your search.</p>
+) : (
+    <div className="gmail-email-list">
+      {filteredGmailEmails.slice(0, 20).map((email, index) => (
+        <div className="gmail-email-card" key={email.id || index}>
+          <div>
+  <span className={`gmail-category-badge ${classifyEmail(email).toLowerCase()}`}>
+    {classifyEmail(email)}
+  </span>
+
+  <h3>{email.subject || "No subject"}</h3>
+  <p>{email.sender}</p>
+  <small>{cleanSnippet(email.snippet)}</small>
+</div>
+
+          <span>
+            {email.date
+              ? new Date(email.date).toLocaleDateString()
+              : ""}
+          </span>
         </div>
       ))}
     </div>

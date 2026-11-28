@@ -531,7 +531,7 @@ button:active {
 ========================================= */
 
 .recent-applications {
-  background: #ffffff;
+  background: #ffffff;;
   padding: 28px;
   margin: 30px 0;
   border-radius: 14px;
@@ -1354,4 +1354,242 @@ button:active {
 .profile-card {
   width: 100%;
   box-sizing: border-box;
+}
+
+/* Gmail Integration */
+
+.gmail-integration-card {
+  margin-top: 24px;
+  padding: 26px;
+  background: #dce4ed;
+  border: 1px solid #c4d0dd;
+  border-radius: 14px;
+}
+
+.gmail-integration-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.gmail-integration-header h3 {
+  margin: 0 0 8px;
+  color: #26384b;
+  font-size: 19px;
+}
+
+.gmail-integration-header p {
+  margin: 0;
+  color: #586b7e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gmail-icon {
+  font-size: 28px;
+  color: #526b85;
+}
+
+.gmail-connect-btn {
+  padding: 12px 22px;
+  background: #526b85;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.gmail-connect-btn:hover {
+  background: #405970;
+}
+
+.gmail-connect-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.gmail-error {
+  margin-top: 12px;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.gmail-success {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: #e2eee7;
+  border: 1px solid #b8d2c1;
+  border-radius: 8px;
+  color: #285b3d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   9. RECENT GMAIL UPDATES
+========================================= */
+
+.gmail-updates-section {
+  background: #ffffff;
+  padding: 28px;
+  margin: 30px 0;
+  border-radius: 14px;
+  border: 1px solid #aabbd0;
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.05);
+}
+
+.gmail-email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.gmail-email-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px;
+  background: #eef3f9;
+  border: 1px solid #d1dce9;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+}
+
+.gmail-email-card:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  border-color: #8fa9c5;
+  box-shadow: 0 6px 16px rgba(36, 52, 73, 0.09);
+}
+
+.gmail-email-card h3 {
+  margin: 0 0 9px;
+  color: #243449;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.gmail-email-card p {
+  margin: 0 0 9px;
+  color: #52657b;
+  font-size: 13px;
+}
+
+.gmail-email-card small {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gmail-email-card > span:last-child {
+  color: #52657b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+/* Gmail Search */
+.gmail-search {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 20px 0 15px;
+  border: 1px solid #aabbd0;
+  border-radius: 8px;
+  background: #f4f7fb;
+  color: #243449;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.gmail-search:focus {
+  border-color: #6b91bd;
+  box-shadow: 0 0 0 3px rgba(107, 145, 189, 0.15);
+}
+
+/* Gmail Category Filters */
+.gmail-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.gmail-filter-btn {
+  padding: 9px 16px;
+  border: 1px solid #aabbd0;
+  border-radius: 20px;
+  background: #f4f7fb;
+  color: #40536b;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.gmail-filter-btn:hover {
+  background: #dce6f1;
+}
+
+.gmail-filter-btn.active {
+  background: #526f91;
+  color: #ffffff;
+  border-color: #526f91;
+}
+
+/* Gmail Category Badges */
+
+.gmail-category-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.gmail-category-badge.application {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.gmail-category-badge.interview {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.gmail-category-badge.assessment {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.gmail-category-badge.offer {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.gmail-category-badge.rejection {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.gmail-category-badge.other {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+html {
+  background-color: #B8C7D9;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background-color: #B8C7D9;
+  min-height: 100vh;
 }

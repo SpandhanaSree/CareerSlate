@@ -36,7 +36,7 @@ function Login() {
 
   return (
     <div className="login-container">
-      <h1>Welcome to ApplySync</h1>
+      <h1>Welcome to CareerSlate</h1>
       <p>Track your job applications in one place.</p>
 
       <form onSubmit={handleLogin}>
