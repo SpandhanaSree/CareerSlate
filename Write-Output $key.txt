@@ -1,2 +1,0 @@
- Write-Output $key
-87WwB47JwU4BS4QP09LSlcROEVyhyQ2b1J0MRAsu+tw=
