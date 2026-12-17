@@ -36,14 +36,16 @@ public class SecurityConfig {
         return new JwtAuthenticationFilter(jwtService);
     }
 
-    // Allow requests from React frontend
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of(
+                        "http://localhost:5173",
+                        "https://career-slate.vercel.app"
+                )
         );
 
         configuration.setAllowedMethods(
