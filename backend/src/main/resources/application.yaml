@@ -1,3 +1,7 @@
-  spring.application.name=CareerSlate
-    server.port=8080
-  spring.data.mongodb.uri=mongodb://localhost:27017/applysync-db
+server:
+  port: ${PORT:8080}
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/applysync-db}
