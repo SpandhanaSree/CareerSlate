@@ -42,11 +42,12 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of(
-                        "http://localhost:5173",
-                        "https://career-slate.vercel.app"
-                )
-        );
+        List.of(
+                "http://localhost:5173",
+                "https://career-slate.vercel.app",
+                "https://career-slate-git-main-spandhana-work-space.vercel.app"
+        )
+);
 
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
