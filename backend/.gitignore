@@ -34,3 +34,11 @@ build/
 
 # Local secrets
 backend/src/main/resources/application-local.properties
+
+# Sensitive MongoDB exports
+applysync-db-applications.json
+applysync-db-gmail_connections.json
+applysync-db-users.json
+
+# Passwords and credentials
+mongodb-pass.txt

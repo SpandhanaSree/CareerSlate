@@ -11,3 +11,10 @@ frontend/dist/
 # Environment files
 .env
 .env.*
+# Sensitive MongoDB exports
+/applysync-db-applications.json
+/applysync-db-gmail_connections.json
+/applysync-db-users.json
+
+# Password files
+/mongodb-pass.txt
